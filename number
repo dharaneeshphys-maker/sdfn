@@ -1,0 +1,47 @@
+#include <iostream>
+#include <cstdlib>
+#include <ctime>
+#include <limits>
+
+using namespace std;
+
+int main() {
+    // Seed the random number generator with the current time
+    srand(static_cast<unsigned int>(time(0)));
+
+    int secretNumber = (rand() % 100) + 1; // Random number between 1 and 100
+    int guess = 0;
+    int attempts = 0;
+
+    cout << "====================================" << endl;
+    cout << "     WELCOME TO NUMBER GUESSING     " << endl;
+    cout << "====================================" << endl;
+    cout << "I have picked a number between 1 and 100." << endl;
+    cout << "Can you guess what it is?\n" << endl;
+
+    while (true) {
+        cout << "Enter your guess: ";
+
+        // Validate that the user entered an integer
+        if (!(cin >> guess)) {
+            cout << "Invalid input! Please enter a valid number." << endl;
+            cin.clear();
+            cin.ignore(numeric_limits<streamsize>::max(), '\n');
+            continue;
+        }
+
+        attempts++;
+
+        if (guess > secretNumber) {
+            cout << "Too High! Try a smaller number.\n" << endl;
+        } else if (guess < secretNumber) {
+            cout << "Too Low! Try a larger number.\n" << endl;
+        } else {
+            cout << "\nCongratulations! You guessed the number " << secretNumber 
+                 << " in " << attempts << " attempt(s)!" << endl;
+            break;
+        }
+    }
+
+    return 0;
+}
